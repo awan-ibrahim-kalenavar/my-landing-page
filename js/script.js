@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Mobile Menu Toggle
+   
     const menuBtn = document.querySelector('.menu-btn');
     const navLinks = document.querySelector('.nav-links');
     const navItems = document.querySelectorAll('.nav-links a');
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Close mobile menu when clicking on a nav link
+    
     navItems.forEach(item => {
         item.addEventListener('click', () => {
             menuBtn.classList.remove('open');
@@ -21,21 +21,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Sticky Navigation on Scroll
+   
     const navbar = document.querySelector('.navbar');
     let lastScroll = 0;
     
     window.addEventListener('scroll', function() {
         const currentScroll = window.pageYOffset;
         
-        // Add/remove scrolled class for navbar
+        
         if (currentScroll > 100) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
         
-        // Hide/show navbar on scroll
+       
         if (currentScroll > lastScroll && currentScroll > 100) {
             navbar.style.transform = 'translateY(-100%)';
         } else {
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         lastScroll = currentScroll;
         
-        // Show/hide back to top button
+      
         const backToTop = document.getElementById('backToTop');
         if (backToTop) {
             if (window.pageYOffset > 300) {
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Smooth Scrolling for Anchor Links
+    
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
@@ -77,18 +77,18 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Form Submission
+   
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            // Here you would typically send the form data to a server
+           
             alert('Thank you for your message! We will get back to you soon.');
             this.reset();
         });
     }
     
-    // Newsletter Subscription
+    
     const newsletterForm = document.querySelector('.newsletter-form');
     if (newsletterForm) {
         newsletterForm.addEventListener('submit', function(e) {
@@ -116,21 +116,21 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
         
-        // Initial check
+       
         checkIfInView();
         
-        // Check on scroll
+        
         window.addEventListener('scroll', checkIfInView);
     }
     
-    // Initialize animations
+    
     initAOS();
     
-    // Add loading class to body to prevent FOUC (Flash of Unstyled Content)
+
     document.body.classList.add('loaded');
 });
 
-// Add a small delay to ensure all content is loaded before showing the page
+
 document.addEventListener('readystatechange', function() {
     if (document.readyState === 'complete') {
         document.body.classList.add('loaded');
